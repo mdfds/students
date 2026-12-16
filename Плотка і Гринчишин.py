@@ -61,17 +61,51 @@ else:
 
 
 
+
+merget_dict = {}
+duplicates_found = False
+for student in students: 
+    name = student[0]
+    grades = student[1:]
+    if name in merged_dict:
+        merged_dict[name].extend(grades)
+        duplicates_found=True
+    else:
+        merged_dict[name] = grades
+students = [ [name] + grdaes for name, grades in merged_dict.items() ]
+
+
+
+if duplicates_found:
+    with open(FILE_NAME, "w", encoding="utf-8") as file:
+        for student in students:
+            line = ", ".join(str(item) for item in student)
+            file.write(line + "\n")
+    print("Дублікати знайдено, оцінки об'єднано, а файл оновлено")
+else:
+    print("Дублікатів не знайдено")
+
+
+
+
+
+
 Read= (input ('Чи є новий студент? '))
 while Read=='Так':
     student_temp=[]
-    text=[]
-    student = input ("Введіть ім'я:")
+    student = input ("Введіть ім'я:").strip
     student_temp.append(student)
     text= input('Введіть оцфнки через "," ')
-    numbers= [int(x) for x in text.split(",")]
+    numbers= [int(x) for x in text.split(",") if x.strip() ]
     student_temp.extend(numbers)
     students.append(student_temp)
-    Read= (input ('Чи є ще студент? '))
+    with open(FILE_NAME, "a", encoding="utf-8") as file:
+        line= ", ".join(str(item) for item in student_temp)
+        file.write(line = "\n")
+    Read= (input ('Чи є ще студент? (enter-no)(any other-yes)'))
+print("\nСписок усіх учнів")
+#тут щупинився
+
 
 for student in students:
     print(student)
