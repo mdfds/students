@@ -90,8 +90,8 @@ else:
 
 
 
-Read= (input ('Чи є новий студент? '))
-while Read=='Так':
+read= (input ('Чи є новий студент? '))
+while read=='Так':
     student_temp=[]
     student = input ("Введіть ім'я:").strip
     student_temp.append(student)
@@ -109,11 +109,30 @@ print("\nСписок усіх учнів")
 
 for student in students:
     print(student)
-
+print("-" * 30)
 
 
 
 for student in students:
+    if student[0] == search_name:
+        grades = student[1:]
+        print(f"учень: {student[0]}")
+        if grades:
+            grades_str= ", ".join(str(g) for g in grades)
+            average = sum(grades) / len(grades)
+            print(f"Оцінки: {grades_str}")
+            print(f"Середній бал: {round(average, 2)}")
+        else:
+            print("Оцінок ще немає")
+        found = True
+        break
+
+if not found:
+    print("Учня не знайдено")
+
+Read = bool(input ("Чи є новий студент"))
+
+    
     average=0
     suma=0
     count=0
@@ -126,6 +145,35 @@ for student in students:
     print(f"Середній бал: {suma/count}")
 
 
+
+
+
+
+
+if not found:
+    print("Учня не знайдено")
+Read=bool(input ('Чи є новий студент? '))
+while Read:
+    student_temp=[]
+    text=[]
+    student = input ("Введіть ім'я:")
+    student_temp.append(student)
+    text= input('Введіть оцфнки через "," ')
+    numbers= [int(x) for x in text.split(",")]
+    student_temp.extend(numbers)
+    students.append(student_temp)
+    Read=bool(input ('Чи є новий студент? '))
+for student in students:
+    average=0
+    suma=0
+    count=0
+    for item in student:
+        if isinstance(item, (int, float)):
+            suma+=item
+            count+=1
+        else:
+            print(f"Учень: {item}", end=' ')
+    print(f"Середній бал: {suma/count}")
 
 
 
@@ -148,5 +196,3 @@ for student in students:
         found = True
         break
 
-if not found:
-    print("Учня не знайдено")
